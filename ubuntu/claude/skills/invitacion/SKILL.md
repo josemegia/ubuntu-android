@@ -25,6 +25,10 @@ video-invitacion --comprobar
 ```
 - Sin Conexpix conectado no se puede: que lo instale desde app.conexpix.com → Dispositivos.
 - **Modo avatar** si su avatar de HeyGen está listo (mejor aún con su voz clonada: `voz-clonar`, ver docs/VOZ.md).
+- Si no tiene avatar propio y quiere salir con su cara y su voz, puede hacerlo desde su panel:
+  app.conexpix.com/mi-pagina/cara-y-voz (Mi página → «Tu cara y tu voz»). Allí se hace la foto, graba su voz,
+  recarga saldo con PayPal y da su consentimiento. Conexpix hace el vídeo solo y lo deja en Afiliados para que lo revise.
+  Cuesta dinero (se descuenta de su saldo): díselo y que decida él. Lo hace él en el panel; tú no puedes desde aquí.
 - Si no, **modo web**: necesita su web publicada. Si Conexpix responde que es la página provisional, dile que
   la publique antes desde su panel (app.conexpix.com → Mi página).
 
