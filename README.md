@@ -82,6 +82,7 @@ Claude te hace unas preguntas (qué ofreces, dónde, a quién, cuánto quieres g
 | `marketing-configurar` | conectar tu Facebook/Instagram y, si quieres, ElevenLabs, HeyGen y ArtCraft (una vez) |
 | `video-anuncio` | vídeo 1080×1920 con fotos, voz y subtítulos |
 | `video-avatar` | vídeo con tu avatar de HeyGen hablando (opcional, de pago en HeyGen) |
+| `video-invitacion` | tu vídeo de invitación de Conexpix (avatar o tu web con voz); lo publicas tú desde tu panel |
 | `escena` | imágenes y clips de apoyo con IA en ArtCraft: escenas, fondos (opcional, de pago en ArtCraft; sin voz) |
 | `voz` / `voz-clonar` | texto a voz (gratis o con tu voz clonada) / clonar tu voz |
 | `landing-publicar` | publicar una carpeta web (en Conexpix si lo tienes; si no, en GitHub Pages) |

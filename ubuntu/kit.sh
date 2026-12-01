@@ -18,7 +18,7 @@ VENV=/opt/ubuntu-android-venv          # fuera de /opt/ubuntu-android, que se re
 [ -x "$VENV/bin/python" ] || python3 -m venv "$VENV"
 "$VENV/bin/pip" install -q --upgrade edge-tts
 M=/opt/ubuntu-android/marketing
-for par in meta:meta.py voz:voz.py voz-clonar:voz_clonar.py video-anuncio:video.py video-avatar:avatar.py escena:escena.py marketing-configurar:configurar.py; do
+for par in meta:meta.py voz:voz.py voz-clonar:voz_clonar.py video-anuncio:video.py video-avatar:avatar.py video-invitacion:invitacion.py escena:escena.py marketing-configurar:configurar.py; do
   printf '#!/bin/sh\nexec %s %s "$@"\n' "$VENV/bin/python" "$M/${par#*:}" > "/usr/local/bin/${par%%:*}"
   chmod 755 "/usr/local/bin/${par%%:*}"
 done
@@ -28,6 +28,8 @@ mkdir -p "$CASA/.config/marketing" "$CASA/.claude/skills" "$CASA/Descargas/Campa
 chmod 700 "$CASA/.config/marketing"
 rm -rf "$CASA/.claude/skills/campana"
 cp -r "$AQUI/claude/skills/campana" "$CASA/.claude/skills/campana"
+rm -rf "$CASA/.claude/skills/invitacion"
+cp -r "$AQUI/claude/skills/invitacion" "$CASA/.claude/skills/invitacion"
 # Instrucciones para Claude: solo si no existen o siguen siendo las nuestras (no pisar ediciones del usuario)
 if [ ! -f "$CASA/.claude/CLAUDE.md" ] || head -1 "$CASA/.claude/CLAUDE.md" | grep -q 'ubuntu-android: archivo gestionado'; then
   cp "$AQUI/claude/CLAUDE.md" "$CASA/.claude/CLAUDE.md"

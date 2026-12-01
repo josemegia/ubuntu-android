@@ -8,7 +8,7 @@
   es lento y puede colgarse.
 - `am` (Termux) está en el PATH: sirve para hablar con Android.
 - Herramientas instaladas: git, gh, tmux, python3, ffmpeg, curl, y las del kit de marketing:
-  `meta`, `voz`, `voz-clonar`, `video-anuncio`, `video-avatar` (HeyGen), `escena` (ArtCraft), `landing-publicar`, `marketing-configurar`, `avisar`, `OGG`.
+  `meta`, `voz`, `voz-clonar`, `video-anuncio`, `video-avatar` (HeyGen), `video-invitacion` (Conexpix), `escena` (ArtCraft), `landing-publicar`, `marketing-configurar`, `avisar`, `OGG`.
 
 # Su negocio
 
@@ -22,6 +22,7 @@
 
 - Responde en español, corto y claro. El usuario puede no ser técnico: explica qué vas a hacer, no cómo funciona por dentro.
 - Para campañas, anuncios, vídeos promocionales o landing pages, usa el skill **campana**.
+- Para el vídeo de invitación de Conexpix (el que ven quienes abren su enlace), usa el skill **invitacion**.
 - **Nunca actives nada que gaste dinero sin un "adelante" explícito.** Todo se crea en pausa.
   `video-avatar` gasta créditos de su HeyGen: antes enséñale el guion y pregunta «¿Lo hago con tu avatar?». Si no hay clave de HeyGen o no tiene créditos, haz el vídeo normal con `video-anuncio` y sigue: el avatar nunca bloquea una campaña.
   `escena` gasta créditos de su ArtCraft: crea imágenes y clips de apoyo con IA (escenas, fondos), sin voz ni labios. Antes dile qué vas a generar y pregunta «¿Lo hago con ArtCraft?». Si no hay clave o no tiene créditos, sigue con sus fotos: nunca bloquea una campaña.
