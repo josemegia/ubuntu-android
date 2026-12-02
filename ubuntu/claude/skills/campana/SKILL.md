@@ -124,6 +124,8 @@ cp -r /opt/ubuntu-android/marketing/plantilla-landing ~/Descargas/Campañas/<nom
   y la sección de opinión si no hay una real. Copia sus fotos como foto1.jpg, foto2.jpg, foto3.jpg
   (redúcelas: `ffmpeg -i in.jpg -vf scale=1200:-2 -q:v 4 foto1.jpg`).
 - Mensaje prellenado en la URL de WhatsApp codificado (python3 urllib.parse.quote).
+- Si `negocio.md` trae «Tienda online u otra web», deja el botón flotante `.tienda` con ese enlace y ese texto, tal cual
+  (si es otra web y no una tienda, con el icono del globo). Si no la trae, borra el bloque entero.
 - Elige `COLOR_MARCA` acorde al negocio. Textos con la misma voz que el anuncio.
 - Publica: `landing-publicar ~/Descargas/Campañas/<nombre>/web <nombre-corto>`.
   - Con Conexpix (existe `~/.conexpix/token`): queda en `https://<su-nombre>.conexpix.com/c/<nombre-corto>/`. No hace falta GitHub.
