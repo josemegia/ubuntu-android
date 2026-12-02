@@ -8,9 +8,12 @@ No se publica solo.
   video-invitacion --modo web --guion guion.txt             fotos de tu web + voz (tu voz clonada o una gratis)
   video-invitacion --modo web --guion guion.txt --audio mi-grabacion.m4a    con tu propia grabación como voz
   video-invitacion --subir video.mp4 --modo avatar          subir un vídeo que ya tienes hecho
+  video-invitacion --subir video-en.mp4 --modo web --idioma en      el mismo vídeo en otro idioma
 
 El guion lo escribe tu asistente con tus palabras y tú lo apruebas antes. Entre 3 segundos y 2 minutos.
 Si la cara o la voz son generadas (avatar, voz clonada o voz gratis), en tu invitación sale «Vídeo hecho con IA».
+--idioma es el idioma en que habla el vídeo (es, en, fr…; por defecto, el de tu cuenta). Puedes tener uno publicado
+por idioma: tu invitación enseña el del idioma en que se abre la página y, si no lo hay, el inglés.
 """
 import argparse
 import io
@@ -66,10 +69,12 @@ def comprimir(origen, destino):
     fallo("El vídeo sigue pasando de 23 MB: hazlo más corto (máximo 2 minutos).")
 
 
-def subir(video, modo, ia, guion):
+def subir(video, modo, ia, guion, idioma=None):
     datos = ["-F", f"video=@{video};type=video/mp4", "-F", f"kind={modo}", "-F", f"ai={'1' if ia else '0'}"]
     if guion:
         datos += ["-F", f"script=<{guion}"]
+    if idioma:
+        datos += ["--form-string", f"locale={idioma}"]   # texto tal cual: nunca se lee como fichero
     r = subprocess.run(["curl", "-sS", "--max-time", "900", "-H", "Authorization: Bearer " + token(), "-H", "Accept: application/json",
                         *datos, APP + "/api/v1/device/video"], capture_output=True, text=True)
     try:
@@ -97,7 +102,10 @@ def main():
     ap.add_argument("--audio", help="modo web: tu propia grabación como voz (entonces no es «hecho con IA»)")
     ap.add_argument("--subir", help="subir este vídeo ya hecho")
     ap.add_argument("--sin-ia", action="store_true", help="con --subir: cara y voz reales, sin nada generado")
+    ap.add_argument("--idioma", help="idioma en que habla el vídeo: es, en, fr… (por defecto, el de tu cuenta de Conexpix)")
     a = ap.parse_args()
+    if a.idioma and not a.idioma.isalpha():
+        ap.error("--idioma va con el código del idioma: es, en, fr…")
 
     if a.comprobar:
         return comprobar()
@@ -133,7 +141,7 @@ def main():
                 orden += ["--audio", str(pathlib.Path(a.audio).expanduser())]
             subprocess.run(orden, check=True)
         print("Comprimiendo y subiendo a Conexpix…")
-        subir(comprimir(bruto, tmp / "invitacion.mp4"), a.modo, ia, guion)
+        subir(comprimir(bruto, tmp / "invitacion.mp4"), a.modo, ia, guion, a.idioma.lower() if a.idioma else None)
 
 
 if __name__ == "__main__":

@@ -57,6 +57,10 @@ video-invitacion --modo web --guion ~/Descargas/Invitación/guion.txt --audio ~/
 El último: con su propia grabación leyendo el guion (entonces no es «hecho con IA»).
 HeyGen tarda unos minutos; avísale y sigue hablando mientras tanto.
 
+Si el vídeo habla en un idioma distinto del de su cuenta, añade `--idioma` con el código (`--idioma en`, `--idioma fr`…).
+Puede tener uno publicado por idioma: su invitación enseña el del idioma en que se abre la página y, si no lo hay, el
+inglés. Para subir otra versión en otro idioma: `video-invitacion --subir video-en.mp4 --modo web --idioma en`.
+
 ## Paso 4 — Que lo publique él
 
 Dile: «Ya está en tu panel. Entra en app.conexpix.com → Afiliados → Tu vídeo de invitación, míralo, marca la casilla
