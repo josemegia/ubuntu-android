@@ -9,11 +9,14 @@ No se publica solo.
   video-invitacion --modo web --guion guion.txt --audio mi-grabacion.m4a    con tu propia grabación como voz
   video-invitacion --subir video.mp4 --modo avatar          subir un vídeo que ya tienes hecho
   video-invitacion --subir video-en.mp4 --modo web --idioma en      el mismo vídeo en otro idioma
+  video-invitacion --subir limpio.mp4 --modo base --idioma es       versión sin rótulos ni subtítulos, solo para doblar
 
 El guion lo escribe tu asistente con tus palabras y tú lo apruebas antes. Entre 3 segundos y 2 minutos.
 Si la cara o la voz son generadas (avatar, voz clonada o voz gratis), en tu invitación sale «Vídeo hecho con IA».
 --idioma es el idioma en que habla el vídeo (es, en, fr…; por defecto, el de tu cuenta). Puedes tener uno publicado
 por idioma: tu invitación enseña el del idioma en que se abre la página y, si no lo hay, el inglés.
+--modo base sube una versión limpia (sin texto en pantalla): no sale en la invitación; Conexpix la usa para doblar
+tu vídeo a otros idiomas, así no se oye un idioma y se lee otro.
 """
 import argparse
 import io
@@ -85,7 +88,9 @@ def subir(video, modo, ia, guion, idioma=None):
         fallo(respuesta.get("message") or (r.stderr.strip() or "Conexpix no aceptó el vídeo."))
     print("✓ " + respuesta["message"])
     if shutil.which("avisar"):
-        subprocess.run(["avisar", "Vídeo de invitación subido", "Revísalo en Conexpix → Afiliados y publícalo si te gusta."], check=False)
+        aviso = (["Versión para traducir subida", "Conexpix la usará para doblar tu vídeo a otros idiomas. No sale en tu invitación."]
+                 if modo == "base" else ["Vídeo de invitación subido", "Revísalo en Conexpix → Afiliados y publícalo si te gusta."])
+        subprocess.run(["avisar", *aviso], check=False)
 
 
 def comprobar():
@@ -97,7 +102,7 @@ def comprobar():
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--comprobar", action="store_true")
-    ap.add_argument("--modo", choices=["avatar", "web"])
+    ap.add_argument("--modo", choices=["avatar", "web", "base"])
     ap.add_argument("--guion", help="archivo .txt con el guion aprobado")
     ap.add_argument("--audio", help="modo web: tu propia grabación como voz (entonces no es «hecho con IA»)")
     ap.add_argument("--subir", help="subir este vídeo ya hecho")
@@ -111,6 +116,8 @@ def main():
         return comprobar()
     if not a.modo:
         ap.error("falta --modo avatar o --modo web")
+    if a.modo == "base" and not a.subir:
+        ap.error("--modo base sube un vídeo ya hecho: añade --subir video.mp4")
     guion = pathlib.Path(a.guion).expanduser() if a.guion else None
     if guion and not guion.is_file():
         fallo(f"No encuentro el guion: {guion}")
